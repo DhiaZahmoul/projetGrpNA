@@ -1,26 +1,29 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
 
 public class Plateau {
     private int id;
-    private List<Piece> pieces = new ArrayList<>();
+    private Map<Location, Piece> grille = new HashMap<>();
+    private Piece pieceConteneur; // La pièce du niveau parent qui nous contient
 
     public Plateau(int id) {
         this.id = id;
     }
 
     public void ajouterPiece(Piece p) {
-        this.pieces.add(p);
+        grille.put(p.getLocation(), p);
     }
 
-    public List<Piece> getPieces() {
-        return pieces;
+    public Piece getPieceAt(Location loc) {
+        return grille.get(loc);
     }
 
+    public Collection<Piece> getPieces() {
+        return grille.values();
+    }
+
+    public Piece getPieceConteneur() { return pieceConteneur; }
+    public void setPieceConteneur(Piece p) { this.pieceConteneur = p; }
     public int getId() { return id; }
-
-    @Override
-    public String toString() {
-        return "Plateau #" + id + " (" + pieces.size() + " pieces)";
-    }
 }

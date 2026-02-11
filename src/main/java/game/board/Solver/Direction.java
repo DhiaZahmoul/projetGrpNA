@@ -1,6 +1,6 @@
 public enum Direction {
     HAUT, BAS, GAUCHE, DROITE;
-    
+/*    
     public Direction oppose() {
         switch(this) {
             case HAUT: return BAS;
@@ -9,7 +9,7 @@ public enum Direction {
             case DROITE: return GAUCHE;
         }
         return null;
-    }
+    }*/
 }
 
 
