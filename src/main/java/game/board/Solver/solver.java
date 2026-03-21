@@ -10,10 +10,12 @@ public class Solver {
     private Set<Long> plateauxVisites = new HashSet<>();
     private Plateau model;
     private Element joueur;
+    private Piece cible;
 
-    public Solver(Plateau model, Element joueur) {
+    public Solver(Plateau model, Element joueur, Piece cible) {
         this.model = model;
         this.joueur = joueur;
+	this.cible=cible;
     }
 
     public void resoudre() {
