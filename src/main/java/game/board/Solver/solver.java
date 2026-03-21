@@ -1,45 +1,45 @@
-import java.util.LinkedList;
+import java.util.HashSet;
 import java.util.List;
-import java.util.Queue;
+import java.util.Set;
+import Model.*;
+
 
 public class Solver {
 
-    public void resoudre(Plateau plateau, List<Location> departs, List<Location> cibles) {
+    private boolean jeuResolu = false;
+    private Set<Long> plateauxVisites = new HashSet<>();
+    private Plateau model;
+    private Element joueur;
 
-        for (int i = 0; i < departs.size(); i++) {
-            Location depart = departs.get(i);
-            Location cible = cibles.get(i);
+    public Solver(Plateau model, Element joueur) {
+        this.model = model;
+        this.joueur = joueur;
+    }
 
-	    List<Direction> chemin = Chemins.trouverChemin(depart, cible, plateau);
+    public void resoudre() {
+        if (jeuResolu) return;
 
-            if (chemin == null || chemin.isEmpty()) {
-                System.out.println("Aucun chemin trouvé pour l'entité " + i);
-                continue;
-            }
+        if (model.estGagne()) {
+            System.out.println("Gagné ! Solution trouvée.");
+            jeuResolu = true;
+            return;
+        }
 
-            Queue<Direction> fileDirections = new LinkedList<>(chemin);
+        long ceMonde = model.getHashActuel();
+        if (plateauxVisites.contains(ceMonde)) return;
+        plateauxVisites.add(ceMonde);
 
-            System.out.println("Début du trajet pour l'entité " + i);
+        List<Direction> Mouvements = Chemins.trouverchemin(joueur, cible);
 
-            while (!fileDirections.isEmpty()) {
-                Direction dirSuivante = fileDirections.poll();
-                executerMouvement(dirSuivante);
-
-                if (jeuEstGagne()) {
-                    System.out.println("VICTOIRE ! Toutes les entités sont sur leurs cibles.");
-                    return;
+        for (Direction d : Mouvements) {
+            Move coup = coup.setNext(joueur, d);
+            if (coup != null) {
+                coup.apply();
+                resoudre();
+                if (!jeuResolu) {
+                    coup.rollback();
                 }
             }
         }
-        System.out.println("le jeu n'est pas gagné.");
-    }
-
-
-    private void executerMouvement(Direction dir) {
-        System.out.println(" Déplacement vers le : " + dir);
-    }
-
-    private boolean jeuEstGagne() {
-        return true;
     }
 }
