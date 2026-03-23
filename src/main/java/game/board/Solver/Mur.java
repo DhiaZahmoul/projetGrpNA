@@ -7,13 +7,16 @@ public class Mur implements Element {
 	public boolean isPoussable() { 
 		return false; 
 	}
- 	@Override public boolean isOpen() { 
+ 	@Override 
+	public boolean isOpen() { 
 		return false; 
 	}
- 	@Override public String getNom() { 
+ 	@Override 
+	public String getNom() { 
 		return "Mur"; 
 	}
- 	@Override public Piece getPieceEntree(Direction dirEntree) { 
+ 	@Override 
+	public Piece getPieceEntree(Direction dirEntree) { 
 		return null; 
 	}
 
