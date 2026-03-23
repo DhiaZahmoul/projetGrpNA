@@ -1,29 +1,46 @@
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 
-public class Piece {
-    private Location location;
-    private Plateau plateauParent;
-    private TypeFixe type;
-    private Element occupant; 
-    private Map<Direction, Piece> voisins = new HashMap<>();
+public class Piece implements Iterable<Element> {
 
-    public Piece(Location loc, Plateau parent, TypeFixe type) {
-        this.location = loc;
-        this.plateauParent = parent;
-        this.type = type;
-    }
+	private Map<Direction, Piece> voisins;
+	private List<Element> contenus;
 
-    public boolean estLibre() {
-        return type == TypeFixe.VIDE && occupant == null;
-    }
+	public Piece(){
+		this.voisins = new HashMap<>();
+		this.contenus = new ArrayList<>();
+	}
 
-    public void setVoisin(Direction d, Piece p) { voisins.put(d, p); }
-    public Piece getVoisin(Direction d) { return voisins.get(d); }
-    
-    public Location getLocation() { return location; }
-    public Element getOccupant() { return occupant; }
-    public void setOccupant(Element e) { this.occupant = e; }
-    public Plateau getPlateauParent() { return plateauParent; }
-    public TypeFixe getType() { return type; }
+	public void setVoisin(Direction dir, Piece voisine){
+		this.voisins.put(dir, voisine);
+	}
+
+	public Piece getVoisin(Direction dir) {
+		return this.voisins.get(dir);
+	}
+
+	public void ajouter(Element obj) {
+		this.contenus.add(obj);
+	}
+
+	public void retirer(Element obj) {
+		this.contenus.remove(obj);
+	}
+
+	public boolean estVide() {
+ 		for (Element obj : contenus) {
+			if (obj.isSolide()) return false;
+ 		}
+		return true;
+ 	}
+
+	@Override
+	public Iterator<Element> iterator() {
+		return this.contenus.iterator();
+ 	}
+
 }
+
