@@ -1,10 +1,24 @@
-public class Joueur extends Element {
-    public Joueur(Piece p) {
-        super(p);
-    }
+public class Joueur implements Element {
 
-    @Override
-    public boolean estPoussable() {
-        return false; // Le joueur n'est jamais poussé par une boîte
-    }
+	@Override 
+	public boolean isSolide() { 
+		return true; 
+	}
+ 	@Override 
+	public boolean isPoussable() { 
+		return false; 
+	}
+ 	@Override 
+	public boolean isOpen() { 
+		return false; 
+	}
+ 	@Override 
+	public String getNom() { 
+		return "Joueur"; 
+	}
+ 	@Override 
+	public Piece getPieceEntree(Direction dirEntree) { 
+		return null; 
+	}
+
 }
