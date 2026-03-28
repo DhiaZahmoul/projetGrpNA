@@ -9,10 +9,6 @@ public class Cible implements Element {
 		return false; 
 	}
  	@Override 
-	public boolean isOpen() { 
-		return false; 
-	}
- 	@Override 
 	public String getNom() { 
 		return "Cible"; 
 	}

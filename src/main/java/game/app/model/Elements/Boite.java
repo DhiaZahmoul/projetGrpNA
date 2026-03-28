@@ -10,10 +10,6 @@ public class Boite implements Element {
 		return true;
 	}
 	@Override
-	public boolean isOpen() {
-		return false;
-	}
-	@Override
 	public String getNom() {
 		return "Boîte";
 	}

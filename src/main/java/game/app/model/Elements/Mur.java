@@ -1,7 +1,6 @@
-public class Joueur implements Element {
-
-	@Override 
-	public boolean isSolide() { 
+public class Mur implements Element {
+ 	@Override 
+ 	public boolean isSolide() { 
 		return true; 
 	}
  	@Override 
@@ -9,12 +8,8 @@ public class Joueur implements Element {
 		return false; 
 	}
  	@Override 
-	public boolean isOpen() { 
-		return false; 
-	}
- 	@Override 
 	public String getNom() { 
-		return "Joueur"; 
+		return "Mur"; 
 	}
  	@Override 
 	public Piece getPieceEntree(Direction dirEntree) { 
